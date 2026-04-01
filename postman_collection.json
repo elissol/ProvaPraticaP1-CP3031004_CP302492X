@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "E-Commerce Microsservi\u00e7os",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Criar Produto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Notebook\", \"description\": \"Notebook Gamer 16GB\", \"price\": 5000.0}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/products",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "products"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Listar Produtos",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3001/products",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "products"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Adicionar Estoque",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 10}"
+        },
+        "url": {
+          "raw": "http://localhost:3003/inventory/1",
+          "host": [
+            "localhost"
+          ],
+          "port": "3003",
+          "path": [
+            "inventory",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Criar Usu\u00e1rio",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Jo\\u00e3o Silva\", \"email\": \"joao@email.com\"}"
+        },
+        "url": {
+          "raw": "http://localhost:3002/users",
+          "host": [
+            "localhost"
+          ],
+          "port": "3002",
+          "path": [
+            "users"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Criar Pedido (Sucesso)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"user_id\": 1, \"items\": [{\"product_id\": 1, \"quantity\": 2}]}"
+        },
+        "url": {
+          "raw": "http://localhost:3005/orders",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "orders"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Consultar Pedido",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3005/orders/1",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "orders",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Criar Pedido (Estoque Insuficiente)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"user_id\": 1, \"items\": [{\"product_id\": 1, \"quantity\": 999}]}"
+        },
+        "url": {
+          "raw": "http://localhost:3005/orders",
+          "host": [
+            "localhost"
+          ],
+          "port": "3005",
+          "path": [
+            "orders"
+          ]
+        }
+      }
+    }
+  ]
+}
